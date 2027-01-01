@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_constants.dart';
+import 'providers/auth_provider.dart';
 import 'providers/reminder_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
@@ -31,6 +32,9 @@ class MindfulMinutesApp extends StatelessWidget {
         ),
         ChangeNotifierProvider<ReminderProvider>(
           create: (_) => ReminderProvider(storageService),
+        ),
+        ChangeNotifierProvider<AuthProvider>(
+          create: (_) => AuthProvider(storageService),
         ),
       ],
       child: Consumer<ThemeProvider>(

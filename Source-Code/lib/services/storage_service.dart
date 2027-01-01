@@ -92,4 +92,46 @@ class StorageService {
   Future<void> saveThemeMode(ThemeMode mode) async {
     await _prefs.setInt(AppConstants.themeModeKey, mode.index);
   }
+
+  bool loadRememberMe() =>
+      _prefs.getBool(AppConstants.rememberMeKey) ?? false;
+
+  String loadRememberedEmail() =>
+      _prefs.getString(AppConstants.rememberedEmailKey) ?? '';
+
+  bool loadIsLoggedIn() =>
+      _prefs.getBool(AppConstants.isLoggedInKey) ?? false;
+
+  String loadUserEmail() =>
+      _prefs.getString(AppConstants.userEmailKey) ?? '';
+
+  String loadUserName() =>
+      _prefs.getString(AppConstants.userNameKey) ?? '';
+
+  Future<void> saveRememberedCredentials({
+    required bool rememberMe,
+    required String email,
+  }) async {
+    await _prefs.setBool(AppConstants.rememberMeKey, rememberMe);
+    if (rememberMe) {
+      await _prefs.setString(AppConstants.rememberedEmailKey, email.trim());
+    } else {
+      await _prefs.remove(AppConstants.rememberedEmailKey);
+    }
+  }
+
+  Future<void> saveAuthSession({
+    required bool isLoggedIn,
+    required String email,
+    required String name,
+  }) async {
+    await _prefs.setBool(AppConstants.isLoggedInKey, isLoggedIn);
+    if (isLoggedIn) {
+      await _prefs.setString(AppConstants.userEmailKey, email.trim());
+      await _prefs.setString(AppConstants.userNameKey, name.trim());
+    } else {
+      await _prefs.remove(AppConstants.userEmailKey);
+      await _prefs.remove(AppConstants.userNameKey);
+    }
+  }
 }

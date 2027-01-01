@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_constants.dart';
+import '../providers/auth_provider.dart';
 import '../providers/session_provider.dart';
 import '../providers/theme_provider.dart';
+import '../routes/app_routes.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/app_card.dart';
 import '../widgets/section_header.dart';
@@ -18,6 +20,7 @@ class SettingsScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final themeProvider = context.watch<ThemeProvider>();
     final sessionProvider = context.watch<SessionProvider>();
+    final authProvider = context.watch<AuthProvider>();
 
     return Scaffold(
       appBar: AppBar(
@@ -109,6 +112,41 @@ class SettingsScreen extends StatelessWidget {
                     )
                     .toList(),
               ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.xl),
+          const SectionHeader(title: 'ACCOUNT'),
+          AppCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(
+                authProvider.isLoggedIn
+                    ? Icons.account_circle_rounded
+                    : Icons.login_rounded,
+              ),
+              title: Text(
+                authProvider.isLoggedIn
+                    ? authProvider.userName
+                    : 'Sign In to MindfulMinutes',
+              ),
+              subtitle: Text(
+                authProvider.isLoggedIn
+                    ? authProvider.userEmail
+                    : 'Optional local profile & preferences',
+              ),
+              trailing: authProvider.isLoggedIn
+                  ? TextButton(
+                      onPressed: authProvider.logout,
+                      child: const Text('Sign Out'),
+                    )
+                  : const Icon(Icons.chevron_right_rounded),
+              onTap: authProvider.isLoggedIn
+                  ? null
+                  : () => Navigator.of(context).pushNamed(AppRoutes.login),
             ),
           ),
         ],

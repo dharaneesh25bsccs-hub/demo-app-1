@@ -100,4 +100,84 @@ void main() {
     expect(app().themeMode, ThemeMode.system);
     expect(storageService.loadPreferences().themeMode, ThemeMode.system);
   });
+
+  testWidgets('Login screen validates, toggles password, remembers email, and navigates', (
+    WidgetTester tester,
+  ) async {
+    final storageService = await createMockStorage();
+
+    await tester.pumpWidget(
+      MindfulMinutesApp(storageService: storageService),
+    );
+    await pumpPastSplash(tester);
+
+    // Open Settings -> Login screen
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    final signInTile = find.text('Sign In to MindfulMinutes');
+    await tester.ensureVisible(signInTile);
+    await tester.pumpAndSettle();
+    await tester.tap(signInTile);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back'), findsOneWidget);
+
+    // Empty submit triggers validation errors
+    final signInButton = find.widgetWithText(FilledButton, 'Sign In');
+    await tester.ensureVisible(signInButton);
+    await tester.tap(signInButton);
+    await tester.pump();
+    expect(find.text('Please enter your email address.'), findsOneWidget);
+    expect(find.text('Please enter your password.'), findsOneWidget);
+
+    // Password visibility toggle
+    expect(find.byTooltip('Show password'), findsOneWidget);
+    await tester.tap(find.byTooltip('Show password'));
+    await tester.pump();
+    expect(find.byTooltip('Hide password'), findsOneWidget);
+
+    // Forgot Password navigation
+    final forgotLink = find.text('Forgot Password?');
+    await tester.ensureVisible(forgotLink);
+    await tester.tap(forgotLink);
+    await tester.pumpAndSettle();
+    expect(find.text('Forgot your password?'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Register navigation
+    final registerLink = find.text('Register');
+    await tester.ensureVisible(registerLink);
+    await tester.tap(registerLink);
+    await tester.pumpAndSettle();
+    expect(find.text('Join MindfulMinutes'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    // Fill valid credentials + Remember Me, verify loading & sign-in
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Email'),
+      'calm@example.com',
+    );
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Password'),
+      'secret123',
+    );
+    final rememberMe = find.text('Remember Me');
+    await tester.ensureVisible(rememberMe);
+    await tester.tap(rememberMe);
+    await tester.pump();
+
+    await tester.ensureVisible(signInButton);
+    await tester.tap(signInButton);
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pumpAndSettle();
+
+    expect(storageService.loadRememberMe(), isTrue);
+    expect(storageService.loadRememberedEmail(), 'calm@example.com');
+    expect(storageService.loadIsLoggedIn(), isTrue);
+  });
 }
