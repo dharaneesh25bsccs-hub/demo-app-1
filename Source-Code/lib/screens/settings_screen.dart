@@ -4,6 +4,10 @@ import 'package:provider/provider.dart';
 import '../core/app_constants.dart';
 import '../providers/session_provider.dart';
 import '../providers/theme_provider.dart';
+import '../theme/app_spacing.dart';
+import '../widgets/app_card.dart';
+import '../widgets/section_header.dart';
+import '../widgets/theme_mode_selector.dart';
 
 /// User preferences screen for theme mode and session defaults.
 class SettingsScreen extends StatelessWidget {
@@ -11,6 +15,7 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final themeProvider = context.watch<ThemeProvider>();
     final sessionProvider = context.watch<SessionProvider>();
 
@@ -19,45 +24,46 @@ class SettingsScreen extends StatelessWidget {
         title: const Text('Settings'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppSpacing.screenPadding,
         children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.brightness_6_outlined),
-              title: const Text('Appearance'),
-              trailing: DropdownButton<ThemeMode>(
-                value: themeProvider.themeMode,
-                underline: const SizedBox.shrink(),
-                onChanged: (mode) {
-                  if (mode != null) {
-                    themeProvider.setThemeMode(mode);
-                  }
-                },
-                items: const [
-                  DropdownMenuItem(
-                    value: ThemeMode.system,
-                    child: Text('System'),
-                  ),
-                  DropdownMenuItem(
-                    value: ThemeMode.light,
-                    child: Text('Light'),
-                  ),
-                  DropdownMenuItem(
-                    value: ThemeMode.dark,
-                    child: Text('Dark'),
-                  ),
-                ],
-              ),
+          const SectionHeader(title: 'APPEARANCE'),
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Theme Mode',
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Choose Light, Dark, or follow your device setting.',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                ThemeModeSelector(
+                  selectedMode: themeProvider.themeMode,
+                  onChanged: themeProvider.setThemeMode,
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: 8),
-          Card(
+          const SizedBox(height: AppSpacing.xl),
+          const SectionHeader(title: 'SESSION DEFAULTS'),
+          AppCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
             child: ListTile(
+              contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.timer_outlined),
-              title: const Text('Default Session Duration'),
+              title: const Text('Default Duration'),
+              subtitle: const Text('Used when opening the timer'),
               trailing: DropdownButton<int>(
                 value: sessionProvider.preferences.defaultDurationMinutes,
                 underline: const SizedBox.shrink(),
+                borderRadius: AppSpacing.roundedMd,
                 onChanged: (minutes) {
                   if (minutes != null) {
                     sessionProvider.updateDefaultDurationMinutes(minutes);

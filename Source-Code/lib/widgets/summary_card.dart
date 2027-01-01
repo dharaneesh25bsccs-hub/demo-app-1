@@ -1,44 +1,56 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Reusable KPI summary card used across dashboard views.
+import '../theme/app_spacing.dart';
+import 'app_card.dart';
+
+/// Reusable KPI summary card with pastel green icon badge.
 class SummaryCard extends StatelessWidget {
   const SummaryCard({
     super.key,
     required this.icon,
     required this.label,
     required this.value,
+    this.tone = AppCardTone.surface,
   });
 
   final IconData icon;
   final String label;
   final String value;
+  final AppCardTone tone;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: theme.colorScheme.primary),
-            const SizedBox(height: 12),
-            Text(
-              value,
-              style: theme.textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+    final colorScheme = theme.colorScheme;
+
+    return AppCard(
+      tone: tone,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: colorScheme.primaryContainer,
+              borderRadius: AppSpacing.roundedSm,
             ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+            child: Icon(
+              icon,
+              size: 20,
+              color: colorScheme.onPrimaryContainer,
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            value,
+            style: theme.textTheme.headlineSmall,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium,
+          ),
+        ],
       ),
     );
   }

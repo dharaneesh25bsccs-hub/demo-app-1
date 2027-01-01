@@ -2,6 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/session_provider.dart';
+import '../theme/app_spacing.dart';
+import '../widgets/app_card.dart';
+import '../widgets/section_header.dart';
 import '../widgets/summary_card.dart';
 
 /// Main overview screen displaying today's mindfulness progress.
@@ -12,6 +15,7 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final sessionProvider = context.watch<SessionProvider>();
     final dailyGoal = sessionProvider.preferences.dailyGoalMinutes;
 
@@ -20,13 +24,43 @@ class DashboardScreen extends StatelessWidget {
         title: const Text('MindfulMinutes'),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: AppSpacing.screenPadding,
         children: [
-          Text(
-            'Take a calm breath today.',
-            style: Theme.of(context).textTheme.titleMedium,
+          AppCard(
+            tone: AppCardTone.accent,
+            padding: AppSpacing.cardPaddingLarge,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Daily Stillness',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onPrimaryContainer,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  'Take a calm breath today.',
+                  style: theme.textTheme.headlineSmall,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Small consistent pauses build lasting clarity.',
+                  style: theme.textTheme.bodyMedium,
+                ),
+                if (onStartSession != null) ...[
+                  const SizedBox(height: AppSpacing.lg),
+                  FilledButton.icon(
+                    onPressed: onStartSession,
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: const Text('Start a Session'),
+                  ),
+                ],
+              ],
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.xl),
+          const SectionHeader(title: 'OVERVIEW'),
           Row(
             children: [
               Expanded(
@@ -36,7 +70,7 @@ class DashboardScreen extends StatelessWidget {
                   value: '${sessionProvider.todayMinutes} min',
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: SummaryCard(
                   icon: Icons.flag_outlined,
@@ -46,19 +80,12 @@ class DashboardScreen extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.md),
           SummaryCard(
             icon: Icons.self_improvement_outlined,
             label: 'Total Mindfulness',
             value: '${sessionProvider.totalMinutes} min',
           ),
-          const SizedBox(height: 24),
-          if (onStartSession != null)
-            FilledButton.icon(
-              onPressed: onStartSession,
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('Start a Session'),
-            ),
         ],
       ),
     );
