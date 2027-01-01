@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0cfa39f] - 2027-01-01 13:36:22 IST
+
+- **Progression**: `f3e33e4` --> `652ceb1` --> `0cfa39f`
+- **Old Commit Hash**: `f3e33e4` (changelog commit: `652ceb1`)
+- **New Commit Hash**: `0cfa39f`
+- **Timestamp (IST)**: `2027-01-01 13:36:22 IST`
+- **Commit Message**: `feat(nav): add animated splash screen and Home/Progress/Reminders/Settings navigation`
+
+### Progression Summary
+Added SplashScreen with circular MindfulMinutes emblem, app name, tagline, and fade/scale animation routing to HomeShell.
+Replaced HomeShell bottom navigation with 4 working tabs: Home, Progress, Reminders, and Settings (keeping Timer and History routes intact).
+Added ReminderItem, ReminderProvider, SharedPreferences persistence, ProgressScreen daily goal tracker, and Daily Goal selector in Settings.
+Expanded widget tests for splash transition, Progress, Reminders persistence, and theme switching; analyze (0 issues) and test (3/3) passed.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2027-01-01__13-01-40.log (1.9 KB, last updated 13:13:11 IST) predates the Prompt 4 edits.
+No newer keylog file exists in setup/keylogger/Windows/logs/ for this session.
+Commit 0cfa39f is verified via flutter analyze (0 issues) and flutter test (3/3 passed).
+
+---
+
 ## [f3e33e4] - 2027-01-01 13:30:24 IST
 
 - **Progression**: `d5ce156` --> `f3e33e4`
