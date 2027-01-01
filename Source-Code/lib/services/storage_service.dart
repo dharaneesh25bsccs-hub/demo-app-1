@@ -1,0 +1,75 @@
+import 'dart:convert';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/app_constants.dart';
+import '../models/mindfulness_session.dart';
+import '../models/user_preferences.dart';
+
+/// Offline-first local persistence service backed by SharedPreferences.
+class StorageService {
+  StorageService(this._prefs);
+
+  final SharedPreferences _prefs;
+
+  static Future<StorageService> create() async {
+    final prefs = await SharedPreferences.getInstance();
+    return StorageService(prefs);
+  }
+
+  List<MindfulnessSession> loadSessions() {
+    final raw = _prefs.getString(AppConstants.sessionsStorageKey);
+    if (raw == null || raw.isEmpty) {
+      return [];
+    }
+
+    final decoded = jsonDecode(raw) as List<dynamic>;
+    return decoded
+        .map(
+          (item) => MindfulnessSession.fromJson(item as Map<String, dynamic>),
+        )
+        .toList();
+  }
+
+  Future<void> saveSessions(List<MindfulnessSession> sessions) async {
+    final encoded = jsonEncode(
+      sessions.map((session) => session.toJson()).toList(),
+    );
+    await _prefs.setString(AppConstants.sessionsStorageKey, encoded);
+  }
+
+  UserPreferences loadPreferences() {
+    final dailyGoal = _prefs.getInt(AppConstants.dailyGoalMinutesKey) ??
+        AppConstants.defaultDailyGoalMinutes;
+    final defaultDuration =
+        _prefs.getInt(AppConstants.defaultDurationMinutesKey) ??
+            AppConstants.defaultSessionDurationMinutes;
+    final themeIndex = _prefs.getInt(AppConstants.themeModeKey);
+
+    ThemeMode themeMode = ThemeMode.system;
+    if (themeIndex != null &&
+        themeIndex >= 0 &&
+        themeIndex < ThemeMode.values.length) {
+      themeMode = ThemeMode.values[themeIndex];
+    }
+
+    return UserPreferences(
+      dailyGoalMinutes: dailyGoal,
+      defaultDurationMinutes: defaultDuration,
+      themeMode: themeMode,
+    );
+  }
+
+  Future<void> saveDailyGoalMinutes(int minutes) async {
+    await _prefs.setInt(AppConstants.dailyGoalMinutesKey, minutes);
+  }
+
+  Future<void> saveDefaultDurationMinutes(int minutes) async {
+    await _prefs.setInt(AppConstants.defaultDurationMinutesKey, minutes);
+  }
+
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    await _prefs.setInt(AppConstants.themeModeKey, mode.index);
+  }
+}
