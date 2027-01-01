@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_constants.dart';
 import '../models/mindfulness_session.dart';
+import '../models/reminder_item.dart';
 import '../models/user_preferences.dart';
 
 /// Offline-first local persistence service backed by SharedPreferences.
@@ -37,6 +38,25 @@ class StorageService {
       sessions.map((session) => session.toJson()).toList(),
     );
     await _prefs.setString(AppConstants.sessionsStorageKey, encoded);
+  }
+
+  List<ReminderItem> loadReminders() {
+    final raw = _prefs.getString(AppConstants.remindersStorageKey);
+    if (raw == null || raw.isEmpty) {
+      return [];
+    }
+
+    final decoded = jsonDecode(raw) as List<dynamic>;
+    return decoded
+        .map((item) => ReminderItem.fromJson(item as Map<String, dynamic>))
+        .toList();
+  }
+
+  Future<void> saveReminders(List<ReminderItem> reminders) async {
+    final encoded = jsonEncode(
+      reminders.map((reminder) => reminder.toJson()).toList(),
+    );
+    await _prefs.setString(AppConstants.remindersStorageKey, encoded);
   }
 
   UserPreferences loadPreferences() {

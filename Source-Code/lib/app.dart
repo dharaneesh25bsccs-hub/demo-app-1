@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_constants.dart';
+import 'providers/reminder_provider.dart';
 import 'providers/session_provider.dart';
 import 'providers/theme_provider.dart';
 import 'routes/app_routes.dart';
@@ -28,6 +29,9 @@ class MindfulMinutesApp extends StatelessWidget {
         ChangeNotifierProvider<SessionProvider>(
           create: (_) => SessionProvider(storageService),
         ),
+        ChangeNotifierProvider<ReminderProvider>(
+          create: (_) => ReminderProvider(storageService),
+        ),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, _) {
@@ -37,7 +41,7 @@ class MindfulMinutesApp extends StatelessWidget {
             theme: AppTheme.light(),
             darkTheme: AppTheme.dark(),
             themeMode: themeProvider.themeMode,
-            initialRoute: AppRoutes.home,
+            initialRoute: AppRoutes.splash,
             onGenerateRoute: AppRoutes.onGenerateRoute,
           );
         },

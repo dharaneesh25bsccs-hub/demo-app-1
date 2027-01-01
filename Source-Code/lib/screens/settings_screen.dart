@@ -80,6 +80,37 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          AppCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.sm,
+            ),
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.flag_outlined),
+              title: const Text('Daily Goal'),
+              subtitle: const Text('Target mindfulness minutes per day'),
+              trailing: DropdownButton<int>(
+                value: sessionProvider.preferences.dailyGoalMinutes,
+                underline: const SizedBox.shrink(),
+                borderRadius: AppSpacing.roundedMd,
+                onChanged: (minutes) {
+                  if (minutes != null) {
+                    sessionProvider.updateDailyGoalMinutes(minutes);
+                  }
+                },
+                items: AppConstants.dailyGoalPresets
+                    .map(
+                      (m) => DropdownMenuItem(
+                        value: m,
+                        child: Text('$m min'),
+                      ),
+                    )
+                    .toList(),
+              ),
+            ),
+          ),
         ],
       ),
     );

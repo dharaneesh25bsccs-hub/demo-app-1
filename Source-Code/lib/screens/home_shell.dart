@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../routes/app_routes.dart';
 import 'dashboard_screen.dart';
-import 'history_screen.dart';
+import 'progress_screen.dart';
+import 'reminders_screen.dart';
 import 'settings_screen.dart';
-import 'timer_screen.dart';
 
-/// Top-level bottom navigation shell hosting primary app tabs.
+/// Top-level bottom navigation shell hosting Home, Progress,
+/// Reminders, and Settings screens.
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -20,12 +22,16 @@ class _HomeShellState extends State<HomeShell> {
     setState(() => _currentIndex = index);
   }
 
+  void _openTimer() {
+    Navigator.of(context).pushNamed(AppRoutes.timer);
+  }
+
   @override
   Widget build(BuildContext context) {
     final pages = [
-      DashboardScreen(onStartSession: () => _selectTab(1)),
-      const TimerScreen(),
-      const HistoryScreen(),
+      DashboardScreen(onStartSession: _openTimer),
+      const ProgressScreen(),
+      const RemindersScreen(),
       const SettingsScreen(),
     ];
 
@@ -44,14 +50,14 @@ class _HomeShellState extends State<HomeShell> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.timer_outlined),
-            selectedIcon: Icon(Icons.timer_rounded),
-            label: 'Timer',
+            icon: Icon(Icons.insights_outlined),
+            selectedIcon: Icon(Icons.insights_rounded),
+            label: 'Progress',
           ),
           NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history_rounded),
-            label: 'History',
+            icon: Icon(Icons.notifications_outlined),
+            selectedIcon: Icon(Icons.notifications_rounded),
+            label: 'Reminders',
           ),
           NavigationDestination(
             icon: Icon(Icons.settings_outlined),
