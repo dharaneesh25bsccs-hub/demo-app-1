@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [720ea84] - 2027-01-01 13:42:43 IST
+
+- **Progression**: `0cfa39f` --> `8f89a8a` --> `720ea84`
+- **Old Commit Hash**: `0cfa39f` (changelog commit: `8f89a8a`)
+- **New Commit Hash**: `720ea84`
+- **Timestamp (IST)**: `2027-01-01 13:42:43 IST`
+- **Commit Message**: `feat(auth): add Login, Register, and Forgot Password screens with validation`
+
+### Progression Summary
+Added LoginScreen with email, password visibility toggle, Remember Me persistence, loading spinner, and Forgot Password/Register links.
+Added paired RegisterScreen, ForgotPasswordScreen, reusable AppValidators, and offline-first AuthProvider backed by SharedPreferences.
+Wired /login, /register, and /forgot-password routes plus an Account Sign In/Sign Out card in SettingsScreen.
+Added Login widget test (validation, visibility, nav, loading, Remember Me) and fixed footer Wrap layout; analyze (0 issues) and test (4/4) passed.
+
+### Keylogger Report
+Latest log setup/keylogger/Windows/logs/2027-01-01__13-01-40.log (1.9 KB, last updated 13:13:11 IST) predates the Prompt 6 auth edits.
+No newer keylog file exists in setup/keylogger/Windows/logs/ for this session.
+Commit 720ea84 is verified via flutter analyze (0 issues) and flutter test (4/4 passed).
+
+---
+
 ## [0cfa39f] - 2027-01-01 13:36:22 IST
 
 - **Progression**: `f3e33e4` --> `652ceb1` --> `0cfa39f`
